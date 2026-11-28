@@ -20,7 +20,10 @@ Print the Shrinkwrap License Agreement that governs the usage of the Xpress
 artifacts.
 """
 function print_shrinkwrap_license(io = stdout)
-    license = joinpath(artifact_dir, "licenses", "license.txt")
+    # The Windows tarball has a top-level directory, so locate the license
+    # relative to `<root>/{bin,lib}/libxprs` instead of `artifact_dir`.
+    root = dirname(dirname(libxprs_path))
+    license = joinpath(root, "licenses", "license.txt")
     print(io, read(license, String))
     return
 end

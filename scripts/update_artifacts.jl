@@ -22,14 +22,12 @@ function get_artifact(data; version::String)
     return ret
 end
 
-# The Windows release is only published as a .zip, which Pkg cannot download as
-# an artifact, so it is not included here. Instead, it is downloaded when the
-# package is loaded. See `src/wrappers/x86_64-w64-mingw32.jl`.
 function main(; version)
     platforms = [
         (os = "linux", arch = "aarch64", asset = "linux_aarch64"),
         (os = "linux", arch = "x86_64", asset = "linux_x86_64"),
         (os = "macos", arch = "aarch64", asset = "macos_arm64"),
+        (os = "windows", arch = "x86_64", asset = "win_x86_64"),
     ]
     output = Dict("Xpress" => get_artifact.(platforms; version))
     open(joinpath(dirname(@__DIR__), "Artifacts.toml"), "w") do io

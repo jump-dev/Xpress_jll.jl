@@ -22,3 +22,11 @@ git-tree-sha1 = "8c64e4e2b1e54c0f10e961545e8a055ad4426032"
     [[Xpress.download]]
     url = "https://github.com/fico-xpress/releases/releases/download/v10.0.0/xp10.0.0_macos_arm64.tar.gz"
     sha256 = "6c8ced8727cbd4ce316ebd0d5d98d27d81f2e3e24a76ce686e4b076931b04664"
+[[Xpress]]
+arch = "x86_64"
+os = "windows"
+git-tree-sha1 = "da1edc4ab4ea2089ab51efa6edb9f71c6460c9dd"
+
+    [[Xpress.download]]
+    url = "https://github.com/fico-xpress/releases/releases/download/v10.0.0/xp10.0.0_win_x86_64.tar.gz"
+    sha256 = "64145c988112a6108e6a605146a36d64e73cfd3c4447ae9fa47f994704de5438"
